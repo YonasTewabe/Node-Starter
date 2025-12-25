@@ -1,21 +1,8 @@
-const mongoose = require('mongoose');
+const express = require('express');
 const config = require('./config/config');
-const app = require('./server');
 const http = require('http');
 const logger = require('./config/logger');
-mongoose
-  .connect(config.dbConnection)
-  .then(() => {
-    logger.info('Connected to MongoDB');
-  })
-  .catch((err) => {
-    logger.error(err);
-  });
-
-const httpServer = http.createServer(app);
-const server = httpServer.listen(config.port, () => {
-  logger.info(`Server is running on port ${config.port}`);
-});
+const loader = require('./loaders');
 
 const exitHandler = () => {
   if (server) {
@@ -33,11 +20,22 @@ const uncaughtExceptionHandler = (error) => {
   exitHandler();
 };
 
-process.on('uncaughtException', uncaughtExceptionHandler);
-process.on('unhandledRejection', uncaughtExceptionHandler);
-process.on('SIGTERM', () => {
-  logger.info('SIGTERM received');
-  if (server) {
-    server.close();
-  }
-});
+const startServer = async () => {
+  const app = express();
+  await loader(app);
+  const httpServer = http.createServer(app);
+  const server = httpServer.listen(config.port, () => {
+    logger.info(`Server is running on http://localhost:${config.port}`);
+  });
+
+  process.on('uncaughtException', uncaughtExceptionHandler);
+  process.on('unhandledRejection', uncaughtExceptionHandler);
+  process.on('SIGTERM', () => {
+    logger.info('SIGTERM received');
+    if (server) {
+      server.close();
+    }
+  });
+};
+
+startServer();
