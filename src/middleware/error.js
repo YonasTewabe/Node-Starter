@@ -1,0 +1,51 @@
+const config = require('../config/config');
+const ApiError = require('../utils/ApiError');
+const mongoose = require('mongoose');
+const httpStatus = require('http-status');
+const logger = require('../config/logger');
+const errorConverter = (err, req, res, next) => {
+  let error = err;
+  if (!(error instanceof ApiError)) {
+    const statusCode =
+      error.statusCode || (error instanceof mongoose.Error ? 400 : 500);
+    const message = error.message || httpStatus[statusCode];
+    error = new ApiError(statusCode, message, false, err.stack);
+  }
+  next(error);
+};
+
+const errorHandler = (err, req, res) => {
+  let { statusCode, message } = err;
+
+  if (!statusCode) {
+    statusCode = 500;
+  }
+
+  if (config.env === 'production') {
+    if (!err.isOperational) {
+      statusCode = 500;
+      message = httpStatus[statusCode];
+    }
+  }
+
+  if (!message) {
+    message = httpStatus[statusCode];
+  }
+
+  const response = {
+    error: true,
+    code: statusCode,
+    message: message,
+    ...(config.env === 'development' && { stack: err.stack }),
+  };
+  res.locals.errorMessage = message;
+  if (config.env === 'development') {
+    logger.error(err);
+  }
+  res.status(statusCode).send(response);
+};
+
+module.exports = {
+  errorHandler,
+  errorConverter,
+};
