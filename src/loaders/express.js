@@ -1,6 +1,7 @@
 const express = require('express');
 const blogRouter = require('../routes/blog.route');
 const authRouter = require('../routes/auth.route');
+const fileRouter = require('../routes/file.route');
 const { errorHandler, errorConverter } = require('../middleware/error');
 const ApiError = require('../utils/ApiError');
 const morgan = require('../config/morgan');
@@ -36,6 +37,7 @@ module.exports = async (app) => {
   // Mount application routes
   app.use(blogRouter);
   app.use(authRouter);
+  app.use(fileRouter);
 
   // Handle 404 errors
   app.use((req, res, next) => {

@@ -40,4 +40,9 @@ module.exports = {
     user: envVars.EMAIL_USER,
     password: envVars.EMAIL_PASSWORD,
   },
+  redis: {
+    host: envVars.REDIS_HOST,
+    port: envVars.REDIS_PORT,
+    password: envVars.REDIS_PASSWORD,
+  },
 };

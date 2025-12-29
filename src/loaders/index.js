@@ -3,6 +3,8 @@ const mongooseLoader = require('./mongoose');
 const logger = require('../config/logger');
 const subscribers = require('../subscribers');
 const EventEmitter = require('../utils/EventEmitter');
+const fs = require('fs');
+const fileCompressionWorker = require('../workers/fileCompression.worker');
 
 module.exports = async (app) => {
   await mongooseLoader();
@@ -13,4 +15,14 @@ module.exports = async (app) => {
     EventEmitter.on(eventName, subscribers[eventName]);
   });
   logger.info('Subscribers initialized');
+
+  // File compression worker starts automatically when imported
+  logger.info('File compression worker initialized');
+
+  // Create uploads directory if it doesn't exist
+  fs.access('uploads/', fs.constants.F_OK, (err) => {
+    if (err) {
+      fs.mkdir('uploads/', (err) => {});
+    }
+  });
 };
