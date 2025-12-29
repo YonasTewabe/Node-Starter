@@ -4,6 +4,8 @@ const http = require('http');
 const logger = require('./config/logger');
 const loader = require('./loaders');
 
+let server;
+
 const exitHandler = () => {
   if (server) {
     server.close(() => {
@@ -24,7 +26,7 @@ const startServer = async () => {
   const app = express();
   await loader(app);
   const httpServer = http.createServer(app);
-  const server = httpServer.listen(config.port, () => {
+  server = httpServer.listen(config.port, () => {
     logger.info(`Server is running on http://localhost:${config.port}`);
   });
 

@@ -22,8 +22,17 @@ const getBlogSchema = {
   }),
 };
 
+// Aliases for route generator compatibility
+const getOneSchema = getBlogSchema;
+const deleteSchema = getBlogSchema;
+
 module.exports = {
   createBlogSchema,
   updateBlogSchema,
   getBlogSchema,
+  // Route generator compatible names
+  createSchema: createBlogSchema,
+  updateSchema: updateBlogSchema,
+  getOneSchema,
+  deleteSchema,
 };

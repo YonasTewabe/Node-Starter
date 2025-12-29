@@ -142,7 +142,7 @@ const compressImage = async (filePath, options = {}) => {
       if (fsSync.existsSync(tempFilePath)) {
         await fs.unlink(tempFilePath);
       }
-    } catch (cleanupError) {
+    } catch {
       // Ignore cleanup errors
     }
     throw new Error(`Image compression failed: ${error.message}`);

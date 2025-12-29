@@ -170,4 +170,3 @@ module.exports = {
   CACHE_TTL,
   redisClient,
 };
-

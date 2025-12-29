@@ -43,6 +43,7 @@ userSchema.statics.isEmailTaken = async function (email) {
   return user ? true : false;
 };
 
+userSchema.index({ email: 1 }, { unique: true });
 userSchema.pre('save', async function () {
   const user = this;
   if (user.isModified('password')) {

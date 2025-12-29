@@ -4,7 +4,8 @@ const logger = require('../config/logger');
 const subscribers = require('../subscribers');
 const EventEmitter = require('../utils/EventEmitter');
 const fs = require('fs');
-const fileCompressionWorker = require('../workers/fileCompression.worker');
+// File compression worker starts automatically when imported
+require('../workers/fileCompression.worker');
 
 module.exports = async (app) => {
   await mongooseLoader();
@@ -20,9 +21,13 @@ module.exports = async (app) => {
   logger.info('File compression worker initialized');
 
   // Create uploads directory if it doesn't exist
-  fs.access('uploads/', fs.constants.F_OK, (err) => {
-    if (err) {
-      fs.mkdir('uploads/', (err) => {});
+  fs.access('uploads/', fs.constants.F_OK, (accessErr) => {
+    if (accessErr) {
+      fs.mkdir('uploads/', (mkdirErr) => {
+        if (mkdirErr) {
+          logger.error('Failed to create uploads directory:', mkdirErr);
+        }
+      });
     }
   });
 };

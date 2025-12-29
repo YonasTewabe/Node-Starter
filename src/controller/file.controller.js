@@ -1,8 +1,8 @@
 const catchAsync = require('../utils/catchAsync');
 const { fileService } = require('../services');
 const fs = require('fs');
-const path = require('path');
 const fileCompressionQueue = require('../queues/fileCompression.queue');
+const logger = require('../config/logger');
 
 const uploadFile = catchAsync(async (req, res) => {
   if (!req.file) {
@@ -34,7 +34,7 @@ const uploadFile = catchAsync(async (req, res) => {
       );
     } catch (error) {
       // Log error but don't fail the upload
-      console.error('Failed to add compression job to queue:', error.message);
+      logger.error('Failed to add compression job to queue:', error.message);
     }
   }
 

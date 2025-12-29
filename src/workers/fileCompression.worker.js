@@ -63,4 +63,3 @@ fileCompressionWorker.on('error', (err) => {
 });
 
 module.exports = fileCompressionWorker;
-

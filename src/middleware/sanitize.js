@@ -1,7 +1,9 @@
+const logger = require('../config/logger');
+
 /**
  * Sanitize middleware to prevent NoSQL injection attacks
  * Compatible with Express 5.x (handles read-only properties)
- * 
+ *
  * This middleware removes MongoDB operator injection attempts ($gt, $ne, etc.)
  * from request query, body, and params without modifying read-only properties.
  */
@@ -57,12 +59,16 @@ const removeOperators = (obj) => {
   return obj;
 };
 
-const mongoSanitize = (options = {}) => {
+const mongoSanitize = () => {
   return (req, res, next) => {
     try {
       // Check and sanitize query parameters
       // In Express 5, req.query is read-only, so we create a sanitized copy
-      if (req.query && typeof req.query === 'object' && hasNestedOperators(req.query)) {
+      if (
+        req.query &&
+        typeof req.query === 'object' &&
+        hasNestedOperators(req.query)
+      ) {
         const sanitized = removeOperators(req.query);
         // Store sanitized version for use in routes
         req.sanitizedQuery = sanitized;
@@ -93,8 +99,8 @@ const mongoSanitize = (options = {}) => {
                 // Remove dangerous param keys if possible
                 try {
                   delete req.params[key];
-                } catch (e) {
-                  // Ignore if can't delete
+                } catch (error) {
+                  logger.error(error);
                 }
               }
             });
@@ -102,19 +108,17 @@ const mongoSanitize = (options = {}) => {
             Object.keys(sanitized).forEach((key) => {
               try {
                 req.params[key] = sanitized[key];
-              } catch (e) {
-                // Ignore if can't update
+              } catch (error) {
+                logger.error(error);
               }
             });
-          } catch (e) {
-            // If params are read-only, store sanitized version
-            req.sanitizedParams = sanitized;
+          } catch (error) {
+            logger.error(error);
           }
         }
       }
     } catch (error) {
-      // If sanitization fails, continue anyway (don't break the request)
-      // In production, you might want to log this
+      logger.error(error);
     }
 
     next();
@@ -122,4 +126,3 @@ const mongoSanitize = (options = {}) => {
 };
 
 module.exports = mongoSanitize;
-

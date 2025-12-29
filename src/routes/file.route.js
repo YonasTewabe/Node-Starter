@@ -16,4 +16,3 @@ router.get('/file/:filename', auth, fileController.getFile);
 router.delete('/file/:filename', auth, fileController.deleteFile);
 
 module.exports = router;
-
