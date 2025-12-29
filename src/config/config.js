@@ -36,4 +36,8 @@ module.exports = {
       frameSrc: ["'self'"],
     },
   },
+  email: {
+    user: envVars.EMAIL_USER,
+    password: envVars.EMAIL_PASSWORD,
+  },
 };
