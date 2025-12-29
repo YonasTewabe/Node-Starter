@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const config = require('../config/config');
 const rateLimiterOptions = {
   storeClient: mongoose.connection,
-  dbName: 'blog',
+  dbName: 'app',
   blockDuration: 60 * 60 * 24,
 };
 

@@ -24,8 +24,8 @@ redisClient.on('error', (err) => {
 
 // Cache TTL constants (in seconds)
 const CACHE_TTL = {
-  BLOGS_LIST: 300, // 5 minutes
-  BLOG_DETAIL: 600, // 10 minutes
+  LIST: 300, // 5 minutes - default for resource lists
+  DETAIL: 600, // 10 minutes - default for resource details
   USER: 1800, // 30 minutes
 };
 

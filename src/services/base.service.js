@@ -10,8 +10,8 @@ class BaseService {
     this.resourceName = resourceName;
     this.options = {
       enableCache: options.enableCache !== false, // Default to true
-      listCacheTTL: options.listCacheTTL || cache.CACHE_TTL.BLOGS_LIST,
-      detailCacheTTL: options.detailCacheTTL || cache.CACHE_TTL.BLOG_DETAIL,
+      listCacheTTL: options.listCacheTTL || cache.CACHE_TTL.LIST,
+      detailCacheTTL: options.detailCacheTTL || cache.CACHE_TTL.DETAIL,
       useLean: options.useLean !== false, // Default to true for performance
     };
   }

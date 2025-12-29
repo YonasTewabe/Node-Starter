@@ -9,7 +9,7 @@ const config = require('../config/config');
 const login = async (email, password, ipAddr) => {
   const rateLimiterOptions = {
     storeClient: mongoose.connection,
-    dbName: 'blog',
+    dbName: 'app',
     blockDuration: 60 * 60 * 24,
   };
 

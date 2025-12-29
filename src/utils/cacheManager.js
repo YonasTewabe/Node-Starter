@@ -6,7 +6,7 @@ const cache = require('./cache');
 class CacheManager {
   /**
    * Invalidate a resource by ID
-   * @param {string} resourceName - Name of the resource (e.g., 'blog', 'user')
+   * @param {string} resourceName - Name of the resource (e.g., 'post', 'user')
    * @param {string} id - Resource ID
    */
   static async invalidateById(resourceName, id) {
@@ -16,7 +16,7 @@ class CacheManager {
 
   /**
    * Invalidate resource list cache
-   * @param {string} resourceName - Name of the resource (e.g., 'blog', 'user')
+   * @param {string} resourceName - Name of the resource (e.g., 'post', 'user')
    */
   static async invalidateList(resourceName) {
     const key = `${resourceName}s:list`;
